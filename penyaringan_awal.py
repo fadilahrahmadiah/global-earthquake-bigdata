@@ -21,7 +21,7 @@ before_cols = list(
 query = f"""
 CREATE OR REPLACE TABLE `{TARGET_TABLE}` AS
 SELECT
-  * EXCEPT (nst, gap, dmin, rms, updated)
+  * EXCEPT (nst, gap, dmin, rms, updated, status)
 FROM `{SOURCE_TABLE}`
 """
 client.query(query).result()
