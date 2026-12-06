@@ -22,6 +22,7 @@ awal_out_of_range = int(
         (~df["latitude"].between(-90, 90))
         | (~df["longitude"].between(-180, 180))
         | (df["depth"].notna() & (df["depth"] < 0))
+        | (df["mag"].notna() & (df["mag"] < 2.5))
     ).sum()
 )
 
@@ -37,6 +38,7 @@ df = df[
     df["latitude"].between(-90, 90)
     & df["longitude"].between(-180, 180)
     & (df["depth"] >= 0)
+    & (df["mag"] >= 2.5)
 ].copy()
 setelah_validasi = len(df)
 
@@ -65,6 +67,7 @@ akhir_out_of_range = int(
         (~df["latitude"].between(-90, 90))
         | (~df["longitude"].between(-180, 180))
         | (df["depth"] < 0)
+        | (df["mag"] < 2.5)
     ).sum()
 )
 mem_clean_mb = df.memory_usage(deep=True).sum() / (1024 * 1024)
